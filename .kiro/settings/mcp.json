@@ -1,0 +1,1 @@
+{"_note":"Placeholder MCP config showing the project is MCP-ready. Enable the fetch server inside Kiro when live API-shape inspection is needed during the build; the shipped app itself calls the GeckoTerminal API directly from the browser.","mcpServers":{"fetch":{"args":["mcp-server-fetch"],"autoApprove":[],"command":"uvx","disabled":true}}}

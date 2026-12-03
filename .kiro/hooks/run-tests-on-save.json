@@ -1,0 +1,1 @@
+{"action":{"command":"node --test tests/","type":"runCommand"},"description":"Run the scoring-engine unit tests whenever a source file is edited, so the .kiro spec and code never drift apart.","name":"run-tests-on-save","trigger":{"filePattern":"src/**/*.js","type":"fileEdited"}}

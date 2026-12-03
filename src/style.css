@@ -1,0 +1,279 @@
+:root {
+  --bg: #0f0f13;
+  --surface: #1a1a24;
+  --border-subtle: #2a2a3a;
+  --text: #e8e8f0;
+  --text-muted: #9ca3af;
+  --accent-red: #ef4444;
+  --accent-glow: #a855f7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.pools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 24px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.card.alive {
+  border-color: #22c55e;
+}
+
+.card.undead {
+  border-color: #a855f7;
+}
+
+.card.dead {
+  border-color: var(--accent-red);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.token-symbol {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.token-name {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.verdict {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.verdict-alive {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+
+.verdict-undead {
+  background: rgba(168, 85, 247, 0.15);
+  color: #a855f7;
+}
+
+.verdict-dead {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--accent-red);
+}
+
+.score-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.factor-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.factor-name {
+  flex: 0 0 120px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.factor-score {
+  flex: 0 0 60px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.bar-container {
+  flex: 1;
+  height: 8px;
+  background: var(--border-subtle);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.card.alive .bar {
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+}
+
+.card.undead .bar {
+  background: linear-gradient(90deg, #a855f7, #7e22ce);
+}
+
+.card.dead .bar {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+.death-info {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cause-of-death {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.cause-of-death strong {
+  color: var(--accent-red);
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px;
+}
+
+.loading-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.candle {
+  font-size: 3rem;
+  animation: flicker 2s infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.95); }
+}
+
+.footer {
+  text-align: center;
+  padding: 30px 0;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: auto;
+}
+
+.disclaimer {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.disclaimer a {
+  color: var(--accent-glow);
+  text-decoration: none;
+}
+
+.disclaimer a:hover {
+  text-decoration: underline;
+}
+
+.error-panel {
+  display: none;
+  margin: 40px 0;
+}
+
+.error-message {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--accent-red);
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+}
+
+.error-message p {
+  margin-bottom: 15px;
+}
+
+#retry-btn {
+  background: var(--accent-red);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+#retry-btn:hover {
+  background: #dc2626;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .pools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 15px;
+  }
+}

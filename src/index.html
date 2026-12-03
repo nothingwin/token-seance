@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Token Séance — Summoning Solana Pools</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="seance-page">
+  <div class="container">
+    <header class="header">
+      <h1>🔮 Token Séance</h1>
+      <p class="subtitle">A haunted séance for trending Solana tokens</p>
+    </header>
+
+    <main id="main">
+      <div id="pools-grid" class="pools-grid">
+        <div class="loading-message">
+          <span class="candle">🕯️</span>
+          <p>Summoning spirits…</p>
+        </div>
+      </div>
+
+      <div id="error-panel" class="error-panel">
+        <div id="error-message" class="error-message">
+          <p id="error-text">The spirits are silent</p>
+          <button id="retry-btn">Summon Again</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p class="disclaimer">
+        ⚠️ Not financial advice. Data via <a href="https://www.geckoterminal.com/" target="_blank">GeckoTerminal</a>.
+        Scores are for entertainment purposes only.
+      </p>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
